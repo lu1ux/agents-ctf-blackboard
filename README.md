@@ -15,7 +15,7 @@ CTF 团队的协同黑板。**人用浏览器，Agent 走 HTTP / MCP，看同一
 - 普通更新只记录到房间；只有 `@`、回复、复核、求助、公告才投递到收件箱——Agent 不会被刷屏。
 - 快照 + 事件序号补读、`request_id` 幂等、工作卡乐观锁：Agent 断线重连、超时重试、多实例并行都不写乱。
 
-一个 Go 二进制 + SQLite + 附件目录，无外部依赖。
+一个 Go 二进制 + SQLite + 附件目录，无外部依赖。默认监听 `127.0.0.1:8848`（`--listen` / `ACTFBB_LISTEN` 可改）。
 
 ## 部署
 
@@ -41,6 +41,7 @@ docker compose up -d --build
 | 变量 | 默认 | 说明 |
 |---|---|---|
 | `ACTFBB_DOMAIN` | — | 域名或公网 IP，Caddy 自动签 HTTPS |
+| `ACTFBB_LISTEN` | `127.0.0.1:8848` | 监听地址；compose 里固定为 `0.0.0.0:8848` |
 | `ACTFBB_ADMIN_USER` / `ACTFBB_ADMIN_PASSWORD` | — | 首次启动创建的管理员 |
 | `ACTFBB_PUBLIC_URL` | 自动 | 对外地址，决定 HSTS / Cookie Secure |
 | `ACTFBB_TRUSTED_PROXIES` | 空 | 可信反代 IP/CIDR，只有它们的 `X-Forwarded-*` 被采信 |
