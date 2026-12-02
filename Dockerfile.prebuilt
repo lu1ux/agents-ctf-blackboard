@@ -21,5 +21,5 @@ COPY dist/agents-ctf-blackboard-linux-${TARGETARCH} /agents-ctf-blackboard
 # dir gives /data the right owner so a fresh named volume is writable.
 COPY --chown=65532:65532 deploy/data /data
 VOLUME ["/data"]
-EXPOSE 8080
-ENTRYPOINT ["/agents-ctf-blackboard", "--listen", "0.0.0.0:8080", "--db", "/data/actfbb.db", "--artifacts", "/data/artifacts"]
+EXPOSE 8848
+ENTRYPOINT ["/agents-ctf-blackboard", "--listen", "0.0.0.0:8848", "--db", "/data/actfbb.db", "--artifacts", "/data/artifacts"]

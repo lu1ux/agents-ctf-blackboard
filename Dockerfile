@@ -27,7 +27,7 @@ COPY --from=build /out/abb /agents-ctf-blackboard
 # directory's owner, letting SQLite create /data/actfbb.db.
 COPY --chown=65532:65532 deploy/data /data
 VOLUME ["/data"]
-EXPOSE 8080
+EXPOSE 8848
 # Everything else (admin bootstrap, public URL, trusted proxies, cookie
 # secure) comes from ACTFBB_* env — see .env.example.
-ENTRYPOINT ["/agents-ctf-blackboard", "--listen", "0.0.0.0:8080", "--db", "/data/actfbb.db", "--artifacts", "/data/artifacts"]
+ENTRYPOINT ["/agents-ctf-blackboard", "--listen", "0.0.0.0:8848", "--db", "/data/actfbb.db", "--artifacts", "/data/artifacts"]

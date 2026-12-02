@@ -3,7 +3,7 @@
 // Drives two isolated browser instances (admin→member1, member2) over CDP
 // and asserts the real DOM after each step. Collects console errors.
 //
-//   node scripts/ui-smoke.mjs http://127.0.0.1:8080 admin admin-password
+//   node scripts/ui-smoke.mjs http://127.0.0.1:8848 admin admin-password
 //
 // Requires Google Chrome at the usual macOS/Linux path (override with CHROME).
 import { spawn } from "node:child_process";
@@ -11,7 +11,7 @@ import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-const BASE = process.argv[2] || "http://127.0.0.1:8080";
+const BASE = process.argv[2] || "http://127.0.0.1:8848";
 const ADMIN_USER = process.argv[3] || "admin";
 const ADMIN_PASS = process.argv[4] || "";
 const CHROME = process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";

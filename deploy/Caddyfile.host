@@ -2,7 +2,7 @@
 # Replace the domain and reuse the same site block as the compose Caddyfile.
 
 blackboard.example.com {
-	reverse_proxy 127.0.0.1:8080 {
+	reverse_proxy 127.0.0.1:8848 {
 		header_up X-Forwarded-Proto {scheme}
 		flush_interval -1
 	}

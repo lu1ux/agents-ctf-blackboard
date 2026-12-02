@@ -41,7 +41,7 @@ func FromFlagsEnv(args []string) (Config, error) {
 	fs.SetOutput(io.Discard)
 
 	var (
-		listen       = fs.String("listen", "", "监听地址，例如 127.0.0.1:8080（env ACTFBB_LISTEN）")
+		listen       = fs.String("listen", "", "监听地址，例如 127.0.0.1:8848（env ACTFBB_LISTEN）")
 		dbPath       = fs.String("db", "", "SQLite 文件路径（env ACTFBB_DB）")
 		artifactsDir = fs.String("artifacts", "", "附件存储目录（env ACTFBB_ARTIFACTS）")
 		publicURL    = fs.String("public-url", "", "对外访问地址，例如 https://bb.example.com（env ACTFBB_PUBLIC_URL）")
@@ -61,7 +61,7 @@ func FromFlagsEnv(args []string) (Config, error) {
 	fs.Visit(func(f *flag.Flag) { visited[f.Name] = true })
 
 	cfg := Config{
-		Listen:         envOr(*listen, "ACTFBB_LISTEN", "127.0.0.1:8080"),
+		Listen:         envOr(*listen, "ACTFBB_LISTEN", "127.0.0.1:8848"),
 		DBPath:         envOr(*dbPath, "ACTFBB_DB", "./data/actfbb.db"),
 		ArtifactsDir:   envOr(*artifactsDir, "ACTFBB_ARTIFACTS", "./data/artifacts"),
 		PublicURL:      strings.TrimSpace(envOr(*publicURL, "ACTFBB_PUBLIC_URL", "")),
@@ -124,7 +124,7 @@ func splitList(raw string) []string {
 func (c *Config) Normalize() error {
 	c.Listen = strings.TrimSpace(c.Listen)
 	if c.Listen == "" {
-		c.Listen = "127.0.0.1:8080"
+		c.Listen = "127.0.0.1:8848"
 	}
 	if _, _, err := net.SplitHostPort(c.Listen); err != nil {
 		return fmt.Errorf("--listen 格式错误（需要 host:port）: %v", err)

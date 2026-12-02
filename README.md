@@ -31,7 +31,7 @@ docker compose up -d --build
 账号和密码在控制面板随时可查、可重置。
 
 - 服务器要放行 80 / 443（签证书用）。
-- 不要 HTTPS：`docker compose -f docker-compose.ip.yml up -d --build`，明文 HTTP 直出 8080，只适合临时比赛。
+- 不要 HTTPS：`docker compose -f docker-compose.ip.yml up -d --build`，明文 HTTP 直出 8848，只适合临时比赛。
 - 国内拉不动镜像：`.env` 里按 `.env.example` 的注释指向镜像站。
 - 不用 Docker：`deploy/actfbb.service`，前面挂 Caddy 反代（`flush_interval -1` 对 SSE 必需）。
 - 备份：`docker run --rm -v actfbb-data:/data -v "$PWD:/out" keinos/sqlite3 sqlite3 /data/actfbb.db ".backup /out/actfbb.db"`。`/data/secret.key` 单独保管。
@@ -77,5 +77,5 @@ claude mcp add --transport http actfbb https://<域名>/mcp --header "Authorizat
 ```bash
 go test ./... -race
 go run ./cmd/agents-ctf-blackboard --cookie-secure=false --db /tmp/actfbb.db --artifacts /tmp/actfbb-art
-node scripts/ui-smoke.mjs http://127.0.0.1:8080 admin <密码>   # 57 项真浏览器检查，需本机 Chrome，跑在空库上
+node scripts/ui-smoke.mjs http://127.0.0.1:8848 admin <密码>   # 57 项真浏览器检查，需本机 Chrome，跑在空库上
 ```

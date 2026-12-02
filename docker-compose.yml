@@ -18,7 +18,7 @@ services:
     restart: unless-stopped
     env_file: .env
     environment:
-      ACTFBB_LISTEN: 0.0.0.0:8080
+      ACTFBB_LISTEN: 0.0.0.0:8848
       ACTFBB_DB: /data/actfbb.db
       ACTFBB_ARTIFACTS: /data/artifacts
     volumes:
@@ -31,7 +31,7 @@ services:
     networks:
       - actfbb
     expose:
-      - "8080"
+      - "8848"
     healthcheck:
       test: ["CMD", "/agents-ctf-blackboard", "--healthcheck"]
       interval: 15s
