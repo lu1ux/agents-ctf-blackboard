@@ -1,0 +1,21 @@
+# ACTFBB_DOMAIN 可以是域名，也可以是裸公网 IP（Let's Encrypt 2026 起给 IP 签 6 天短期证书，Caddy 自动续）。
+# 需要 Caddy ≥ 2.11；docker-compose.yml 用的 caddy:2-alpine 已满足。
+# SSE 需要 flush_interval -1，否则事件会被缓冲。
+
+{$ACTFBB_DOMAIN} {
+	tls {
+		issuer acme {
+			profile shortlived
+		}
+	}
+	reverse_proxy app:8080 {
+		header_up X-Forwarded-Proto {scheme}
+		flush_interval -1
+	}
+	header {
+		-Server
+	}
+	log {
+		output stdout
+	}
+}

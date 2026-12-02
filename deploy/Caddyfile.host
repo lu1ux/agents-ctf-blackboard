@@ -1,0 +1,12 @@
+# Host-level Caddy when running agents-ctf-blackboard as a systemd service (not in Docker).
+# Replace the domain and reuse the same site block as the compose Caddyfile.
+
+blackboard.example.com {
+	reverse_proxy 127.0.0.1:8080 {
+		header_up X-Forwarded-Proto {scheme}
+		flush_interval -1
+	}
+	header {
+		-Server
+	}
+}

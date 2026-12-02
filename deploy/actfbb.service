@@ -1,0 +1,21 @@
+[Unit]
+Description=Agents CTF Blackboard
+After=network-online.target caddy.service
+Wants=network-online.target
+
+[Service]
+User=actfbb
+Group=actfbb
+EnvironmentFile=/etc/abb/actfbb.env
+ExecStart=/usr/local/bin/abb --listen 127.0.0.1:8080 --db /var/lib/abb/actfbb.db --artifacts /var/lib/abb/artifacts
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/abb
+LimitNOFILE=16384
+
+[Install]
+WantedBy=multi-user.target

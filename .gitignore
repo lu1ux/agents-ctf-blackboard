@@ -1,0 +1,20 @@
+# runtime
+/data/
+*.db
+*.db-shm
+*.db-wal
+secret.key
+*.log
+
+# secrets
+.env
+
+# build output
+/bin/
+/dist/
+/agents-ctf-blackboard
+/agents-ctf-blackboard-*
+
+# editor / OS
+.DS_Store
+*.swp

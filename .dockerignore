@@ -1,0 +1,11 @@
+.git
+.github
+data
+*.db
+*.db-*
+*.log
+scripts
+README.md
+.env
+# NOTE: deploy/ is NOT ignored — deploy/data/.gitkeep is COPY'd to set
+# ownership of /data in the runtime image (see Dockerfile).

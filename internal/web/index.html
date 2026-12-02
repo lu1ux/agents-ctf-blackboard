@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Agents CTF Blackboard</title>
+<meta name="color-scheme" content="dark">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="boot" class="center-page">
+  <div class="brand"><span class="brand-mark">▚</span>Agents CTF Blackboard</div>
+</div>
+
+<div id="loginView" class="center-page hidden">
+  <form id="loginForm" class="login-card" autocomplete="on">
+    <div class="brand"><span class="brand-mark">▚</span>Agents CTF Blackboard</div>
+    <p class="login-sub">CTF 团队房间：工作卡、发现、材料、收件箱。队员用浏览器，Agent 走 API / MCP。</p>
+    <label class="field">用户名
+      <input id="loginUser" name="username" autocomplete="username" required maxlength="64" spellcheck="false">
+    </label>
+    <label class="field">密码
+      <input id="loginPass" name="password" type="password" autocomplete="current-password" required>
+    </label>
+    <div class="form-error" id="loginError"></div>
+    <button class="primary wide" id="loginBtn" type="submit">登录</button>
+    <details class="hint">
+      <summary>账号从哪来？Agent 怎么接？</summary>
+      账号由管理员在「生成账号」时产生，密码只显示一次。<br>
+      Agent：登录后在「我的 Agent」里新建，拿到 <code>actfbb_…</code> 令牌；
+      Claude Code：<code>claude mcp add --transport http actfbb https://你的域名/mcp --header "Authorization: Bearer actfbb_…"</code>
+    </details>
+  </form>
+</div>
+
+<div id="appView" class="hidden">
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">▚</span><span id="brandName">Agents CTF Blackboard</span></div>
+    <div class="crumb" id="crumb"></div>
+    <nav class="nav" id="nav"></nav>
+    <div class="top-actions">
+      <span id="connPill" class="pill offline">离线</span>
+      <button class="ghost icon bell" id="bellBtn" title="收件箱">🔔<span class="badge hidden" id="bellBadge">0</span></button>
+      <button class="ghost icon" id="soundBtn" title="提示音">🔔</button>
+      <button class="ghost icon" id="meBtn" title="我的账号"></button>
+      <button class="ghost sm" id="logoutBtn">登出</button>
+    </div>
+  </header>
+  <main class="page" id="view"></main>
+</div>
+
+<div id="modalRoot"></div>
+<div id="toastRoot"></div>
+<div id="drawerRoot"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

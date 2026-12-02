@@ -1,0 +1,42 @@
+# 只有公网 IP、没有域名：直接暴露 app 的 8080 端口，HTTP 明文，不挂 Caddy。
+#
+#   cp .env.example .env     # 填 ACTFBB_PUBLIC_URL=http://<你的IP>:8080 和 ACTFBB_ADMIN_PASSWORD
+#   docker compose -f docker-compose.ip.yml up -d --build
+#
+# 明文 HTTP：登录密码、会话 Cookie、Agent 令牌在网络上不加密。仅限临时比赛或
+# 可信网络；要 TLS 就得有域名（docker-compose.yml）。
+
+services:
+  app:
+    build:
+      context: .
+      args:
+        GO_IMAGE: ${GO_IMAGE:-golang:1.26-alpine}
+        RUNTIME_IMAGE: ${RUNTIME_IMAGE:-gcr.io/distroless/static-debian12:nonroot}
+        GOPROXY: ${GOPROXY:-}
+    image: agents-ctf-blackboard:latest
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      ACTFBB_LISTEN: 0.0.0.0:8080
+      ACTFBB_DB: /data/actfbb.db
+      ACTFBB_ARTIFACTS: /data/artifacts
+      ACTFBB_TRUSTED_PROXIES: ""
+    volumes:
+      - actfbb-data:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    ports:
+      - "8080:8080"
+    healthcheck:
+      test: ["CMD", "/agents-ctf-blackboard", "--healthcheck"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+
+volumes:
+  actfbb-data:
