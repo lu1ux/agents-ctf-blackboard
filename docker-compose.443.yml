@@ -1,0 +1,67 @@
+# 服务器 80 端口已被占用（如宝塔 nginx）时用这个：Caddy 只绑定 443，
+# 证书走 TLS-ALPN-01，不需要 80。其余与 docker-compose.yml 相同。
+#
+#   cp .env.example .env
+#   docker compose -f docker-compose.443.yml up -d --build
+
+services:
+  app:
+    build:
+      context: .
+      args:
+        GO_IMAGE: ${GO_IMAGE:-golang:1.26-alpine}
+        RUNTIME_IMAGE: ${RUNTIME_IMAGE:-gcr.io/distroless/static-debian12:nonroot}
+        GOPROXY: ${GOPROXY:-}
+    image: agents-ctf-blackboard:latest
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      ACTFBB_LISTEN: 0.0.0.0:8848
+      ACTFBB_DB: /data/actfbb.db
+      ACTFBB_ARTIFACTS: /data/artifacts
+    volumes:
+      - actfbb-data:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - actfbb
+    expose:
+      - "8848"
+    healthcheck:
+      test: ["CMD", "/agents-ctf-blackboard", "--healthcheck"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+
+  caddy:
+    image: ${CADDY_IMAGE:-caddy:2-alpine}
+    restart: unless-stopped
+    ports:
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      ACTFBB_DOMAIN: ${ACTFBB_DOMAIN}
+    volumes:
+      - ./Caddyfile.443:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    networks:
+      - actfbb
+    depends_on:
+      app:
+        condition: service_healthy
+
+networks:
+  actfbb:
+    ipam:
+      config:
+        - subnet: 172.28.0.0/24
+
+volumes:
+  actfbb-data:
+  caddy-data:
+  caddy-config:

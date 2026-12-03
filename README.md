@@ -31,6 +31,7 @@ docker compose up -d --build
 账号和密码在控制面板随时可查、可重置。
 
 - 服务器要放行 80 / 443（签证书用）。
+- 80 端口已被占用（如宝塔 nginx）：`docker compose -f docker-compose.443.yml up -d --build`，Caddy 只绑 443，证书验证不依赖 80。
 - 不要 HTTPS：`docker compose -f docker-compose.ip.yml up -d --build`，明文 HTTP 直出 8848，只适合临时比赛。
 - 国内拉不动镜像：`.env` 里按 `.env.example` 的注释指向镜像站。
 - 不用 Docker：`deploy/actfbb.service`，前面挂 Caddy 反代（`flush_interval -1` 对 SSE 必需）。

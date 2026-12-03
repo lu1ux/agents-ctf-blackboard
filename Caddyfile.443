@@ -1,0 +1,25 @@
+# 80 端口已被别的服务占用（如宝塔 nginx）时用这个：Caddy 只监听 443，
+# 不建 HTTP→HTTPS 跳转；证书验证走 TLS-ALPN-01（443），不依赖 80。
+# 配合 docker-compose.443.yml 使用。
+
+{
+	auto_https disable_redirects
+}
+
+{$ACTFBB_DOMAIN} {
+	tls {
+		issuer acme {
+			profile shortlived
+		}
+	}
+	reverse_proxy app:8848 {
+		header_up X-Forwarded-Proto {scheme}
+		flush_interval -1
+	}
+	header {
+		-Server
+	}
+	log {
+		output stdout
+	}
+}
