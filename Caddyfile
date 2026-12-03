@@ -2,6 +2,11 @@
 # 需要 Caddy ≥ 2.11；docker-compose.yml 用的 caddy:2-alpine 已满足。
 # SSE 需要 flush_interval -1，否则事件会被缓冲。
 
+{
+	# ACTFBB_DOMAIN 是裸 IP 时必须：curl / 浏览器对 IP 不发 SNI，Caddy 会握手失败。
+	default_sni {$ACTFBB_DOMAIN}
+}
+
 {$ACTFBB_DOMAIN} {
 	tls {
 		issuer acme {

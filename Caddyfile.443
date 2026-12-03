@@ -4,6 +4,8 @@
 
 {
 	auto_https disable_redirects
+	# curl 和浏览器访问裸 IP 时不发 SNI；没有这行 Caddy 会回 tls alert internal error。
+	default_sni {$ACTFBB_DOMAIN}
 }
 
 {$ACTFBB_DOMAIN} {
