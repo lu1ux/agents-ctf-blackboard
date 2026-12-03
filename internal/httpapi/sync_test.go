@@ -887,3 +887,29 @@ func TestInboxReadAll(t *testing.T) {
 		t.Fatalf("new reply should re-open unread: %s", in.raw)
 	}
 }
+
+func TestStaticPageSecurityHeaders(t *testing.T) {
+	env := newEnv(t)
+	res, err := http.Get(env.ts.URL + "/")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer res.Body.Close()
+	for _, h := range []string{"Content-Security-Policy", "X-Frame-Options", "X-Content-Type-Options", "Referrer-Policy"} {
+		if res.Header.Get(h) == "" {
+			t.Errorf("index page missing %s", h)
+		}
+	}
+	if res.Header.Get("X-Frame-Options") != "DENY" {
+		t.Errorf("X-Frame-Options = %q", res.Header.Get("X-Frame-Options"))
+	}
+	// Same headers on a static asset.
+	res2, err := http.Get(env.ts.URL + "/app.js")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer res2.Body.Close()
+	if res2.Header.Get("Content-Security-Policy") == "" || res2.Header.Get("X-Content-Type-Options") != "nosniff" {
+		t.Errorf("app.js missing security headers: %v", res2.Header)
+	}
+}

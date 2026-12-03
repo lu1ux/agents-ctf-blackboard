@@ -125,8 +125,18 @@ func (s *Server) routes(mux *http.ServeMux) {
 	mux.HandleFunc("POST /api/admin/accounts/{id}/disable", s.authed(s.handleAdminSetDisabled))
 	mux.HandleFunc("PATCH /api/admin/rooms/{id}", s.authed(s.handleAdminUpdateRoom))
 
-	// frontend (hash-routed SPA; only "/" is needed)
-	mux.Handle("GET /", web.Handler())
+	// frontend (hash-routed SPA; only "/" is needed). Static responses must
+	// carry the same security headers as the API — CSP/XFO/nosniff protect the
+	// page itself, not just the JSON.
+	mux.Handle("GET /", s.secureStatic(web.Handler()))
+}
+
+// secureStatic applies the security headers to non-API responses.
+func (s *Server) secureStatic(h http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		s.securityHeaders(w)
+		h.ServeHTTP(w, r)
+	})
 }
 
 // Handler returns the routed handler (used by tests with httptest).
